@@ -1,0 +1,62 @@
+/* wordle.css — Styles specific to the Skin Wordle page */
+
+.wordle-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.wordle-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--sp-2);
+}
+
+.wordle-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--bg-surface);
+  transition: background var(--duration-base), border-color var(--duration-base);
+}
+
+.wordle-cell--correct {
+  background: var(--success);
+  border-color: var(--success);
+  color: #000;
+}
+
+.wordle-cell--wrong {
+  background: var(--bg-raised);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.wordle-input {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+.wordle-input input {
+  flex: 1;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: var(--sp-2) var(--sp-4);
+  outline: none;
+  transition: border-color var(--duration-fast);
+}
+
+.wordle-input input:focus {
+  border-color: var(--accent);
+}

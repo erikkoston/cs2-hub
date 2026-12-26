@@ -7,9 +7,16 @@ use crate::routes::Route;
 pub fn Navbar() -> Element {
     rsx! {
         nav { class: "navbar",
-            Link { to: Route::Home {}, "Home" }
-            Link { to: Route::Wordle {}, "Skin Wordle" }
-            Link { to: Route::Smokes {}, "Smoke Lineups" }
+            span { class: "navbar__brand",
+                "CS2 "
+                span { "Hub" }
+            }
+            div { class: "navbar__links",
+                Link { class: "navbar__link", to: Route::Home {},    "Home" }
+                Link { class: "navbar__link", to: Route::Wordle {},  "Skin Wordle" }
+                Link { class: "navbar__link", to: Route::Smokes {},  "Smoke Lineups" }
+            }
+            Link { class: "navbar__link", to: Route::Profile {}, "Profile" }
         }
     }
 }

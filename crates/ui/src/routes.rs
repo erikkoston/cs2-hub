@@ -5,7 +5,7 @@
 
 use dioxus::prelude::*;
 
-use crate::pages::{home::Home, wordle::Wordle, smokes::Smokes, not_found::NotFound};
+use crate::pages::{home::Home, wordle::Wordle, smokes::Smokes, not_found::NotFound, profile::Profile};
 
 #[derive(Clone, Routable, Debug, PartialEq)]
 pub enum Route {
@@ -17,6 +17,9 @@ pub enum Route {
 
     #[route("/smokes")]
     Smokes {},
+
+    #[route("/profile")]
+    Profile {},
 
     #[route("/:..route")]
     NotFound { route: Vec<String> },

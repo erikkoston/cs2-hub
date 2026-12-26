@@ -23,6 +23,7 @@ uuid          = { workspace = true }
 chrono        = { workspace = true }
 tracing       = { workspace = true }
 tracing-subscriber = { workspace = true }
+anyhow        = { workspace = true }
 dotenvy       = { workspace = true }
 
 # sqlx kept behind "server" so Wasm builds in ui never see it

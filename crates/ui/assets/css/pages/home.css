@@ -1,0 +1,13 @@
+/* home.css — Styles specific to the home page */
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+}
+
+.game-card__icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
