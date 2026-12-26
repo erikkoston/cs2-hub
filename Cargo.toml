@@ -20,7 +20,7 @@ authors     = []
 # Shared dependency versions — individual crates reference these via `workspace = true`
 [workspace.dependencies]
 # Dioxus
-dioxus        = { version = "0.7", features = ["fullstack", "router"] }
+dioxus        = { version = "0.7.10", features = ["fullstack", "router"] }
 
 # Async runtime
 tokio = { version = "1", features = ["full"] }
