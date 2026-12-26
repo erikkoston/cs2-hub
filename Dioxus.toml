@@ -1,14 +1,22 @@
-name = "cs2-hub"
+[application]
+name        = "cs2-hub"
+sub_package = "server"
+asset_dir   = "crates/ui/assets"
 
 [web.app]
-name = "CS2 Hub"
+title = "CS2 Hub"
 
 [web.watcher]
-reload_html = true
-watch_path  = ["src", "crates/ui/src"]
+reload_html  = true
+index_on_404 = true
+watch_path   = ["src", "crates/ui/src", "crates/ui/assets"]
 
-[serve]
-port = 8080
+[web.resource]
+style = []
+
+[web.resource.dev]
+style = []
 
 [bundle]
-# Assets bundled into the Wasm binary via asset!() macro go here
+identifier        = "com.cs2hub"
+short_description = "CS2 mini-games hub"

@@ -15,10 +15,12 @@ cargo install dioxus-cli
 Compiles the app and starts Axum + the Dioxus hot-reload watcher. The UI rebuilds automatically when you edit files under `crates/ui/src/`.
 
 ```bash
-dx serve --package server
+dx serve
 ```
 
 The app is now available at **http://localhost:8080**.
+
+> **Note on the "address already in use" panic:** This is a known bug in Dioxus 0.7 — `dx` picks a random internal port for proxying, releases it, and the OS sometimes reassigns it before the server binary can bind it. The app recovers and serves fine regardless. If it doesn't recover, run the stop command below and start again.
 
 ---
 
@@ -54,11 +56,27 @@ sqlx migrate run --source crates/db-postgres/migrations
 
 ## Stopping
 
-```bash
-# Stop the dev server
-Ctrl+C
+`dx serve` spawns two processes — the `dx` watcher and the compiled `server` binary. If you only hit `Ctrl+C`, the watcher exits but the server binary often keeps running in the background, holding its devtools port. The next start then panics on "address already in use" before recovering.
 
-# Stop and remove the database container (when in use)
+**Always stop with this:**
+
+```bash
+lsof -iTCP -sTCP:LISTEN -P | grep -E "8080|8081" | awk '{print $2}' | xargs kill 2>/dev/null; pkill -f "dx serve" 2>/dev/null
+```
+
+If you still see the error on the next start, stale processes from earlier sessions are still running. Find and kill them:
+
+```bash
+# See what's holding the ports
+lsof -iTCP -sTCP:LISTEN -P | grep server
+
+# Kill every listed PID (replace with actual PIDs from the output above)
+kill <pid1> <pid2> ...
+```
+
+**Stop the database too** (when in use):
+
+```bash
 docker compose down
 ```
 
