@@ -1,0 +1,12 @@
+[package]
+name    = "ui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain        = { path = "../domain" }
+wordle        = { path = "../games/wordle" }
+smokes        = { path = "../games/smokes" }
+dioxus        = { workspace = true }
+serde         = { workspace = true }
+tracing       = { workspace = true }

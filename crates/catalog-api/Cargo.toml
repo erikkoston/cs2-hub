@@ -1,0 +1,17 @@
+[package]
+name    = "catalog-api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain    = { path = "../domain" }
+serde     = { workspace = true }
+serde_json = { workspace = true }
+uuid      = { workspace = true }
+thiserror = { workspace = true }
+anyhow    = { workspace = true }
+tracing   = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio   = { workspace = true }
+reqwest = { workspace = true }

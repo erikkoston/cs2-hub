@@ -1,0 +1,10 @@
+[package]
+name    = "wordle"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain    = { path = "../../domain" }
+serde     = { workspace = true }
+uuid      = { workspace = true }
+thiserror = { workspace = true }

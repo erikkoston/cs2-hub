@@ -1,0 +1,14 @@
+name = "cs2-hub"
+
+[web.app]
+name = "CS2 Hub"
+
+[web.watcher]
+reload_html = true
+watch_path  = ["src", "crates/ui/src"]
+
+[serve]
+port = 8080
+
+[bundle]
+# Assets bundled into the Wasm binary via asset!() macro go here

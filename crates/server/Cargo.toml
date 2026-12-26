@@ -1,0 +1,33 @@
+[package]
+name    = "server"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+domain      = { path = "../domain" }
+auth-core   = { path = "../auth-core" }
+db-postgres = { path = "../db-postgres", features = ["server"] }
+catalog-api = { path = "../catalog-api" }
+ui          = { path = "../ui" }
+
+dioxus        = { workspace = true }
+axum          = { workspace = true }
+tower-http    = { workspace = true }
+tokio         = { workspace = true }
+serde         = { workspace = true }
+uuid          = { workspace = true }
+chrono        = { workspace = true }
+tracing       = { workspace = true }
+tracing-subscriber = { workspace = true }
+dotenvy       = { workspace = true }
+
+# sqlx kept behind "server" so Wasm builds in ui never see it
+sqlx = { workspace = true, optional = true }
+
+[features]
+default = ["server"]
+server  = ["dioxus/server", "dep:sqlx"]

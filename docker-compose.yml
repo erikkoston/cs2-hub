@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cs2hub
+      POSTGRES_PASSWORD: cs2hub
+      POSTGRES_DB: cs2hub
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cs2hub"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://cs2hub:cs2hub@db:5432/cs2hub
+      BIND_ADDR: "0.0.0.0:8080"
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

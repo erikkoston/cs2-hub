@@ -1,0 +1,20 @@
+[package]
+name    = "db-postgres"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain    = { path = "../domain" }
+auth-core = { path = "../auth-core" }
+serde     = { workspace = true }
+uuid      = { workspace = true }
+chrono    = { workspace = true }
+thiserror = { workspace = true }
+tracing   = { workspace = true }
+
+# DB only needed on the server build
+sqlx    = { workspace = true, optional = true }
+dotenvy = { workspace = true, optional = true }
+
+[features]
+server = ["dep:sqlx", "dep:dotenvy"]
